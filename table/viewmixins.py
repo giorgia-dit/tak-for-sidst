@@ -31,5 +31,9 @@ class TableDataContextMixin:
         context['table_cards'] = cards
         context['table_seated_count'] = cards.filter(first_touched_at__isnull=False).count()
         context['table_waiting_count'] = cards.count() - context['table_seated_count']
+        context['table_days_left'] = (settings.GAME_END - timezone.localdate()).days
+        days = (settings.GAME_END - settings.GAME_START).days
+        days_passed = (timezone.localdate() - settings.GAME_START).days + 1
+        context['table_advent'] = [day < days_passed for day in range(days)]
         context['table_data'] = self.get_table_data()
         return context

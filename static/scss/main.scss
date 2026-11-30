@@ -77,6 +77,13 @@
   background: repeating-linear-gradient(-45deg, $brick-red 0 1px, transparent 1px 6px);
 }
 
+.advent-light {
+  width: .4rem;
+  height: .4rem;
+  border-radius: 50%;
+  background: rgba(mix($brick-red, $text, 65%), .25);
+  &.lit { background: mix($brick-red, $text, 65%); box-shadow: 0 0 .4em .15em rgba(mix($brick-red, $text, 65%), .45); }
+}
 
 /* utils */
 

@@ -31,6 +31,7 @@ class CardTouchView(GameOnMixin, TableDataContextMixin, DetailView):
 
     def get_table_data(self):
         data = super().get_table_data()
+        data['card_name'] = self.object.name
         data['card_seat'] = self.object.seat
         data['card_previous_seen_at'] = self.object.last_seen_at
         return data

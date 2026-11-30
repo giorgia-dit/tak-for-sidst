@@ -145,4 +145,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # touches count from GAME_START until the day before GAME_END
 GAME_START = date.fromisoformat(os.environ.get('GAME_START', '2026-12-01'))
-GAME_END = date.fromisoformat(os.environ.get('GAME_END', '2027-01-06'))
+GAME_END = date.fromisoformat(os.environ.get('GAME_END', '2026-12-25'))

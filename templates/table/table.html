@@ -10,13 +10,12 @@
         ?
     </button>
     <h1 class="display-5 mb-1">tak for sidst</h1>
-    <p class="small text-body-secondary">
-        {% if table_waiting_count %}
-            aspettiamo ancora: {{ table_waiting_count }} invitat{{ table_waiting_count|pluralize:'o,i' }}
-        {% else %}
-            tutti a tavola
-        {% endif %}
-    </p>
+    <p class="text-body-secondary small mb-0 mt-2">{{ table_days_left }} giorni alla cena</p>
+    <div class="d-flex justify-content-center gap-2 mt-2" aria-hidden="true">
+        {% for lit in table_advent %}
+            <span class="advent-light{% if lit %} lit{% endif %}"></span>
+        {% endfor %}
+    </div>
 </div>
 
 <div class="symbols mb-3" aria-hidden="true">
@@ -51,14 +50,16 @@
          role="button" tabindex="0">
         <div class="row justify-content-center w-100 m-auto">
             <div class="col-12 col-md-8 col-lg-6 text-center">
-                <h1 class="display-3">tak for sidst</h1>
-
-                {% if table_data.card_seat and not table_data.card_previous_seen_at %} {# TODO remove 1 #}
+                {% if table_data.card_seat and not table_data.card_previous_seen_at %}
+                    <h1 class="display-3">hej, {{ table_data.card_name }}</h1>
                     <div class="text-justify fw-light mt-4">
                         <p class="h5 mb-4">ce l'hai fatta! il lasciapassare ha funzionato.</p>
+                        <p class="mb-0">la tavola è apparecchiata: accomodati pure!</p>
                         {% include 'table/instructions.html' %}
                     </div>
                     <p class="small fw-light text-muted mt-5">tocca per sederti</p>
+                {% else %}
+                    <h1 class="display-3">tak for sidst</h1>
                 {% endif %}
             </div>
         </div>
