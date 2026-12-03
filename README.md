@@ -10,6 +10,12 @@ A Christmas game for my friends (December 2026).
 - **Grow the threads**: four colored threads run along the table, one per quality. Every day a guest comes back, the scores on their card make the threads grow.
 - **Shared mission**: bring the threads to the far end of the table before the night of December 24th. Only then will dinner be served, along with a small surprise.
 
+## The cards
+ 
+Each card is a pass to the dinner: an NFC chip between two printed layers, with the guest's name, a short description, and four quality scores written by hand.
+ 
+<img src='static/img/svg/giorgiaditano.svg' alt='Example of a collectible card' width='300'>
+
 ## Tech stack
 
 - Python, Django
