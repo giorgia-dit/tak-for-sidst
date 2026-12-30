@@ -80,14 +80,13 @@
 
 /* stories */
 
-.table-blur {
-  filter: blur(8px);
-  opacity: 0.6;
-  animation: table-blur 1.6s ease;
+.table-finale {
+  transition: filter 1.6s ease, opacity 1.6s ease;
 }
 
-@keyframes table-blur {
-  from { filter: blur(0); opacity: 1; }
+body:has(#finale.show) .table-finale {
+  filter: blur(8px);
+  opacity: 0.6;
 }
 
 .stories-field {

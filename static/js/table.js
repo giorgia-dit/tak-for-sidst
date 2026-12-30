@@ -186,10 +186,12 @@ function followReplay(elapsed) {
 // DRAWING
 
 function drawTable() {
+  ctx.globalAlpha = data.game_over ? 0.4 : 1;
   ctx.fillStyle = colors.table;
   ctx.beginPath();
   ctx.roundRect(table.x, table.y, table.width, table.height, 12);
   ctx.fill();
+  ctx.globalAlpha = 1;
 }
 
 // draw threads: one lane per score, length proportional to its total
@@ -283,7 +285,7 @@ function drawSeats(elapsed) {
 
 function draw(time, elapsed) {
   ctx.clearRect(0, 0, seats.clientWidth, seats.clientHeight);
-  if (!data.game_over) drawTable();
+  drawTable();
   drawSeats(elapsed);
   if (data.game_over) return;
   drawThreads(time);
@@ -337,3 +339,7 @@ requestAnimationFrame(frame);
 seats.addEventListener('click', (event) => {
   event.target.closest('.story')?.classList.toggle('story-focus');
 });
+
+// open the finale on load, for cards without a story yet
+const finale = document.getElementById('finale');
+if (finale) bootstrap.Modal.getOrCreateInstance(finale).show();
