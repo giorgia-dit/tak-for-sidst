@@ -283,8 +283,9 @@ function drawSeats(elapsed) {
 
 function draw(time, elapsed) {
   ctx.clearRect(0, 0, seats.clientWidth, seats.clientHeight);
-  drawTable();
+  if (!data.game_over) drawTable();
   drawSeats(elapsed);
+  if (data.game_over) return;
   drawThreads(time);
   drawTrails(time, elapsed);
 }
@@ -332,3 +333,7 @@ function frame(now) {
 
 new ResizeObserver(resize).observe(seats);
 requestAnimationFrame(frame);
+
+seats.addEventListener('click', (event) => {
+  event.target.closest('.story')?.classList.toggle('story-focus');
+});

@@ -1,0 +1,12 @@
+<div class="stories-field">
+    {% for story in table_stories %}
+        <button type="button"
+                class="story {% cycle 'story-far' 'story-near' 'story-mid' 'story-far' 'story-mid' %}{% if story == card_story %} story-focus{% endif %}{% if story.after|length > 90 %} story-long{% endif %}"
+                style="margin-top: {% cycle '0' '2.5rem' '-1rem' '3.5rem' '1rem' '-2rem' '2rem' %}; margin-inline: {% cycle '0 3rem' '2rem 0' '4rem 1rem' '0 1.5rem' '1rem 4rem' '3rem 0' %}; animation-delay: {% cycle '0s' '-3s' '-6s' '-1.5s' '-4.5s' %};">
+            <small>desideravo {{ story.before }}</small>
+            ho trovato {{ story.after }}
+        </button>
+    {% empty %}
+        <p class="text-body-secondary">la tavola aspetta le prime storie.</p>
+    {% endfor %}
+</div>

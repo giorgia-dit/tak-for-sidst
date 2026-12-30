@@ -111,3 +111,17 @@ class Touch(models.Model):
         if not self.day:
             self.day = timezone.localdate(self.touched_at)
         super().save(*args, **kwargs)
+
+
+class Story(models.Model):
+    card = models.OneToOneField(Card, on_delete=models.CASCADE, related_name='story')
+    before = models.CharField(max_length=140)
+    after = models.CharField(max_length=140)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name_plural = 'stories'
+
+    def __str__(self):
+        return f'{self.card} · {self.after}'

@@ -77,13 +77,79 @@
   background: repeating-linear-gradient(-45deg, $brick-red 0 1px, transparent 1px 6px);
 }
 
-.advent-light {
-  width: .4rem;
-  height: .4rem;
-  border-radius: 50%;
-  background: rgba(mix($brick-red, $text, 65%), .25);
-  &.lit { background: mix($brick-red, $text, 65%); box-shadow: 0 0 .4em .15em rgba(mix($brick-red, $text, 65%), .45); }
+
+/* stories */
+
+.table-blur {
+  filter: blur(8px);
+  opacity: 0.6;
+  animation: table-blur 1.6s ease;
 }
+
+@keyframes table-blur {
+  from { filter: blur(0); opacity: 1; }
+}
+
+.stories-field {
+  grid-column: 2;
+  grid-row: 1 / 16;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: space-around;
+  gap: 2rem 2.5rem;
+}
+
+.story {
+  max-width: 16rem;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: $font-serif;
+  line-height: 1.3;
+  text-align: center;
+  will-change: transform;
+  transition: filter 0.8s, opacity 0.8s, scale 0.8s;
+  animation: story-float 8s ease-in-out infinite, story-orbit 13s linear infinite;
+
+  small {
+    display: block;
+    color: $text-muted;
+    font-size: 0.75em;
+  }
+}
+
+@keyframes story-float {
+  50% { translate: 0 -0.75rem; }
+}
+
+@keyframes story-orbit {
+  from { transform: rotate(0deg) translateX(0.4rem) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(0.4rem) rotate(-360deg); }
+}
+
+.story-far { font-size: 0.8rem; filter: blur(2.4px); opacity: 0.45; animation-duration: 11s, 19s; }
+.story-mid { font-size: 0.95rem; filter: blur(1.4px); opacity: 0.6; animation-duration: 9s, 15s; }
+.story-near { font-size: 1.15rem; filter: blur(0.7px); opacity: 0.75; animation-duration: 7s, 12s; }
+.story-long { font-size: 0.85rem; }
+
+.story.story-focus {
+  filter: none;
+  opacity: 1;
+  scale: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story { animation: none; }
+}
+
+.lamps-blur {
+  filter: blur(5px);
+  opacity: 0.6;
+}
+
 
 /* utils */
 

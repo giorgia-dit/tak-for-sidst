@@ -1,31 +1,41 @@
 {% load static %}
 
-<div class="text-center mb-5 position-relative">
-    <button type="button"
-            class="btn btn-sm btn-outline-secondary rounded-circle position-absolute top-0 end-0"
-            hx-get="{% url 'table:help' %}"
-            hx-target="#modal"
-            data-bs-toggle="modal"
-            data-bs-target="#modal">
-        ?
-    </button>
-    <h1 class="display-5 mb-1">tak for sidst</h1>
-    <p class="small text-body-secondary mt-2">tempi supplementari! qualche invito vaga ancora nella neve. la tavola resta apparecchiata fino alla sera del 31.</p>
-</div>
-
-<div class="symbols mb-3" aria-hidden="true">
-    <div class="symbols-lanes">
-        <img src="{% static 'img/svg/snak.svg' %}" alt="">
-        <img src="{% static 'img/svg/gejst.svg' %}" alt="">
-        <img src="{% static 'img/svg/undren.svg' %}" alt="">
-        <img src="{% static 'img/svg/minder.svg' %}" alt="">
+<div {% if table_game_over and show_intro %} class="table-blur"{% endif %}>
+    <div class="text-center mb-5 position-relative">
+        <button type="button"
+                class="btn btn-sm btn-outline-secondary rounded-circle position-absolute top-0 end-0"
+                hx-get="{% url 'table:help' %}"
+                hx-target="#modal"
+                data-bs-toggle="modal"
+                data-bs-target="#modal">
+            ?
+        </button>
+        <h1 class="display-5 mb-1">tak for sidst</h1>
+        {% if not table_game_over %}
+            <p class="small text-body-secondary mt-2">tempi supplementari! qualche invito vaga ancora nella neve. la tavola
+                resta apparecchiata fino alla sera del 31.</p>
+        {% endif %}
     </div>
-</div>
 
-<div class="seats position-relative">
-    <canvas class="position-absolute top-0 start-0 w-100 h-100 pe-none" aria-hidden="true"></canvas>
+    {% if not table_game_over %}
+        <div class="symbols mb-3" aria-hidden="true">
+            <div class="symbols-lanes">
+                <img src="{% static 'img/svg/snak.svg' %}" alt="">
+                <img src="{% static 'img/svg/gejst.svg' %}" alt="">
+                <img src="{% static 'img/svg/undren.svg' %}" alt="">
+                <img src="{% static 'img/svg/minder.svg' %}" alt="">
+            </div>
+        </div>
+    {% endif %}
 
-    {% for card in table_cards %}
+    <div class="seats position-relative">
+        <canvas class="position-absolute top-0 start-0 w-100 h-100 pe-none {% if table_game_over %} lamps-blur{% endif %}" aria-hidden="true"></canvas>
+
+        {% if table_game_over and not show_intro %}
+            {% include 'table/stories.html' %}
+        {% endif %}
+
+        {% for card in table_cards %}
         <button type="button"
                 class="seat seat-{{ card.seat_table_side }} position-relative{% if not card.first_touched_at %} opacity-50{% endif %}"
                 style="grid-row: {{ card.seat_table_row }};"
@@ -34,29 +44,69 @@
                 hx-target="#modal"
                 data-bs-toggle="modal"
                 data-bs-target="#modal">
-            <span class="seat-name d-inline-block">{{ card.name|lower }}</span>
+            {% if not table_game_over %}
+                <span class="seat-name d-inline-block">{{ card.name|lower }}</span>
+            {% endif %}
         </button>
-    {% endfor %}
+        {% endfor %}
+    </div>
 </div>
 
-{% if show_intro %}
-    <div id="intro"
-         class="position-fixed top-0 start-0 w-100 h-100 z-3 bg-body bg-opacity-90 5 d-flex overflow-auto p-4 fade show"
-         role="button" tabindex="0">
-        <div class="row justify-content-center w-100 m-auto">
-            <div class="col-12 col-md-8 col-lg-6 text-center">
-                {% if table_data.card_seat and not table_data.card_previous_seen_at %}
-                    <h1 class="display-3">hej, {{ table_data.card_name }}</h1>
-                    <div class="text-justify fw-light mt-4">
-                        <p class="h5 mb-4">ce l'hai fatta! il lasciapassare ha funzionato.</p>
-                        <p class="mb-0">la tavola è apparecchiata: accomodati pure!</p>
-                        {% include 'table/instructions.html' %}
-                    </div>
-                    <p class="small fw-light text-muted mt-5">tocca per sederti</p>
-                {% else %}
-                    <h1 class="display-3">tak for sidst</h1>
-                {% endif %}
+{% if show_intro and not table_game_over %}
+<div id="intro"
+     class="position-fixed top-0 start-0 w-100 h-100 z-3 bg-body bg-opacity-90 d-flex overflow-auto p-4 fade show"
+     role="button" tabindex="0">
+    <div class="row justify-content-center w-100 m-auto">
+        <div class="col-12 col-md-8 col-lg-6 text-center">
+            {% if table_data.card_seat and not table_data.card_previous_seen_at %}
+            <h1 class="display-3">hej, {{ table_data.card_name }}</h1>
+            <div class="text-justify fw-light mt-4">
+                <p class="h5 mb-4">ce l'hai fatta! il lasciapassare ha funzionato.</p>
+                <p class="mb-0">la tavola è apparecchiata: accomodati pure!</p>
+                {% include 'table/instructions.html' %}
             </div>
+            <p class="small fw-light text-muted mt-5">tocca per sederti</p>
+            {% else %}
+            <h1 class="display-3">tak for sidst</h1>
+            {% endif %}
         </div>
     </div>
+</div>
+{% endif %}
+
+{% if table_game_over and show_intro %}
+<div id="finale"
+     class="position-fixed top-0 start-0 w-100 h-100 z-3 bg-body bg-opacity-90 d-flex overflow-auto p-4">
+    <div class="row justify-content-center w-100 m-auto">
+        <div class="col-12 col-md-8 col-lg-6 text-center">
+            <h1 class="display-3">tak for sidst</h1>
+            <div class="text-justify fw-light mt-4">
+                <p>tra le isole del nord, <i>tak for sidst</i> è quel che si dice quando si rivede qualcuno con cui si è
+                    passato del tempo: è un modo per dire grazie per l'ultima volta che si è stati insieme.</p>
+                <p>si dice appena ci si ritrova, spesso ancor prima di salutarsi. e l'ultima volta può essere un
+                    qualunque momento, che sia un giorno, una settimana o mesi prima.</p>
+                <p>è un grazie rimandato, non dimenticato. racconta che non siamo solo il tempo che c'è: siamo tutto
+                    quello che c'è già stato.</p>
+            </div>
+            <form method="post" action="{% url 'table:story_create' object.token %}" class="mt-5 text-start">
+                {% csrf_token %}
+                <p class="h5 text-center mb-4">dall'ultima volta che ci siamo visti, cosa desideravi? e cosa hai
+                    trovato, invece?</p>
+                <div class="mb-3">
+                    <label for="story-before" class="form-label text-body-secondary">desideravo</label>
+                    <input type="text" id="story-before" name="before" class="form-control" maxlength="140" required>
+                </div>
+                <div class="mb-4">
+                    <label for="story-after" class="form-label text-body-secondary">ho trovato</label>
+                    <input type="text" id="story-after" name="after" class="form-control" maxlength="140" required>
+                </div>
+                <div class="d-flex justify-content-center align-items-center gap-3">
+                    <button type="submit" class="btn btn-outline-danger rounded-pill px-4">racconta</button>
+                    <a href="{% url 'table:card_list' %}" class="btn btn-link text-body-secondary">prima voglio
+                        ascoltare</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 {% endif %}
